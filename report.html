@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Little Steps — Detailed Project Report | Sahithya D</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+:root{
+  --purple:#6c63ff; --purple-light:#8f94fb; --purple-dark:#2d2880;
+  --pink:#ff7ca8; --peach:#ff9f68;
+  --cream:#f7f9ff; --sand:#f5f0e8; --white:#fff;
+  --charcoal:#1c1c2e; --slate:#4a4a6a; --muted:#888;
+  --mint:#e8f8f2; --mint-dark:#1a7a52;
+  --shadow:0 12px 40px rgba(108,99,255,.13);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:#f4f4f8;color:var(--charcoal);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:10px;}
+a{text-decoration:none;}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;
+  background:linear-gradient(145deg,var(--purple-dark) 0%,var(--purple) 55%,var(--pink) 100%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:3.5rem 4.5rem;color:#fff;position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;top:-120px;right:-120px;
+  width:500px;height:500px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.cover::after{
+  content:'';position:absolute;bottom:-80px;left:-60px;
+  width:340px;height:340px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start;z-index:1;position:relative;}
+.cover-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;}
+.cover-logo span{color:#ffc2cc;}
+.cover-doc-tag{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  padding:.4rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:800;letter-spacing:.07em;
+}
+.cover-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4rem 0;z-index:1;position:relative;}
+.cover-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:.35rem 1rem;border-radius:50px;margin-bottom:1.5rem;width:fit-content;
+}
+.cover-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1.15;margin-bottom:1.5rem;}
+.cover-title em{font-style:italic;color:#ffc2cc;}
+.cover-desc{font-size:1.05rem;color:rgba(255,255,255,.78);line-height:1.9;max-width:600px;margin-bottom:2.5rem;}
+.cover-meta-row{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.cm-item label{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.5);display:block;margin-bottom:4px;}
+.cm-item span{font-size:.92rem;font-weight:700;}
+.cover-bottom{
+  border-top:1px solid rgba(255,255,255,.18);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  z-index:1;position:relative;
+}
+.cover-bottom p{font-size:.8rem;color:rgba(255,255,255,.45);}
+.cover-author{display:flex;align-items:center;gap:10px;}
+.author-av{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#ffc2cc,var(--peach));
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--charcoal);font-size:.88rem;
+}
+.author-name{font-size:.88rem;font-weight:800;}
+.author-sub{font-size:.72rem;color:rgba(255,255,255,.55);}
+
+/* ── BODY ── */
+.doc-wrap{max-width:960px;margin:0 auto;padding:3.5rem 2rem 6rem;}
+
+/* TOC */
+.toc-wrap{
+  background:#fff;border-radius:var(--radius);padding:2.2rem 2.5rem;
+  margin-bottom:3.5rem;box-shadow:var(--shadow);border:1px solid rgba(108,99,255,.08);
+}
+.toc-head{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.6rem;
+  padding-bottom:.8rem;border-bottom:2px solid var(--purple);
+}
+.toc-head i{color:var(--purple);}
+.toc-rows{list-style:none;}
+.toc-row{
+  display:flex;align-items:center;padding:.5rem 0;
+  border-bottom:1px dashed rgba(0,0,0,.08);
+}
+.toc-row:last-child{border:none;}
+.tnum{
+  width:28px;height:28px;border-radius:8px;background:#eef0ff;
+  color:var(--purple);font-size:.78rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px;
+}
+.toc-row a{color:var(--charcoal);font-weight:700;font-size:.9rem;flex:1;}
+.toc-row a:hover{color:var(--purple);}
+.tdots{flex:1;border-bottom:2px dotted rgba(0,0,0,.09);margin:0 12px;}
+.tpg{font-size:.78rem;color:var(--muted);font-weight:700;}
+
+/* SECTION */
+.rpt-sec{margin-bottom:4rem;}
+.sec-hdr{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:1.6rem;padding-bottom:1rem;
+  border-bottom:2.5px solid #eeeaff;
+}
+.sec-num{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--purple),var(--purple-light));
+  color:#fff;font-weight:800;font-size:.88rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sec-ttl{font-family:'Playfair Display',serif;font-size:1.65rem;}
+.sec-body{font-size:.95rem;color:var(--slate);line-height:1.95;}
+.sec-body p{margin-bottom:.9rem;}
+.sec-body p:last-child{margin-bottom:0;}
+
+.sub-ttl{
+  font-size:.95rem;font-weight:800;color:var(--charcoal);
+  margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:8px;
+}
+.sub-ttl::before{content:'';display:inline-block;width:4px;height:18px;background:var(--purple);border-radius:3px;}
+
+/* CARDS */
+.card2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
+.mc{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:var(--radius);padding:1.2rem 1.4rem;}
+.mc h4{font-size:.9rem;font-weight:800;margin-bottom:.5rem;display:flex;align-items:center;gap:7px;}
+.mc p,.mc ul{font-size:.86rem;color:var(--slate);line-height:1.7;}
+.mc ul{padding-left:1.1rem;}
+.mc ul li{margin-bottom:3px;}
+
+/* HIGHLIGHT / WARN */
+.hl{background:#eeeaff;border-left:4px solid var(--purple);border-radius:0 var(--radius) var(--radius) 0;padding:1.1rem 1.4rem;margin:1.2rem 0;}
+.hl p{color:var(--purple-dark);font-size:.9rem;margin:0;line-height:1.7;}
+.wl{background:#fff0f3;border-left:4px solid var(--pink);border-radius:0 var(--radius) var(--radius) 0;padding:1.1rem 1.4rem;margin:1.2rem 0;}
+.wl p{color:#8a2035;font-size:.9rem;margin:0;line-height:1.7;}
+.gl{background:var(--mint);border-left:4px solid var(--mint-dark);border-radius:0 var(--radius) var(--radius) 0;padding:1.1rem 1.4rem;margin:1.2rem 0;}
+.gl p{color:var(--mint-dark);font-size:.9rem;margin:0;line-height:1.7;}
+
+/* TABLE */
+.rtbl{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.87rem;}
+.rtbl thead tr{background:var(--charcoal);color:#fff;}
+.rtbl thead th{padding:.7rem 1rem;text-align:left;font-weight:800;font-size:.8rem;letter-spacing:.04em;}
+.rtbl tbody tr:nth-child(even){background:#f8f8fc;}
+.rtbl tbody td{padding:.65rem 1rem;border-bottom:1px solid rgba(0,0,0,.06);color:var(--slate);vertical-align:top;line-height:1.5;}
+.rtbl tbody td:first-child{font-weight:700;color:var(--charcoal);}
+
+/* BULLETS */
+.bl{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin:.8rem 0;}
+.bl li{display:flex;align-items:flex-start;gap:9px;font-size:.9rem;color:var(--slate);line-height:1.6;}
+.bl li::before{content:'●';color:var(--purple);font-size:.55rem;flex-shrink:0;margin-top:6px;}
+
+/* CODE BLOCK */
+.code-block{
+  background:#1e1e2e;color:#cdd6f4;border-radius:var(--radius);
+  padding:1.4rem 1.6rem;margin:1.2rem 0;font-family:'Courier New',monospace;
+  font-size:.82rem;line-height:1.8;overflow-x:auto;
+}
+.code-label{
+  display:inline-block;background:#313244;color:#cba6f7;
+  font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  padding:.2rem .7rem;border-radius:6px;margin-bottom:.8rem;
+}
+.c-tag{color:#89dceb;}.c-attr{color:#89b4fa;}.c-val{color:#a6e3a1;}.c-kw{color:#cba6f7;}.c-fn{color:#f38ba8;}.c-str{color:#a6e3a1;}.c-com{color:#6c7086;}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;gap:0;margin:1.2rem 0;}
+.tl-item{display:flex;gap:1.4rem;padding-bottom:1.4rem;position:relative;}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:18px;top:38px;bottom:0;width:2px;background:#eeeaff;}
+.tl-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;color:#fff;}
+.tl-dot.pur{background:linear-gradient(135deg,var(--purple),var(--purple-light));}
+.tl-dot.pnk{background:linear-gradient(135deg,var(--pink),var(--peach));}
+.tl-dot.grn{background:linear-gradient(135deg,#25d366,#128c7e);}
+.tl-dot.org{background:linear-gradient(135deg,#ff9f68,#ffb800);}
+.tl-dot.blu{background:linear-gradient(135deg,#1877f2,#8f94fb);}
+.tl-cnt h4{font-size:.95rem;font-weight:800;margin-bottom:.35rem;}
+.tl-cnt p{font-size:.87rem;color:var(--slate);line-height:1.6;}
+.tl-tag{display:inline-block;background:#eeeaff;color:var(--purple);font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:50px;margin-bottom:.35rem;}
+.tl-cnt{flex:1;}
+
+/* ENTITY */
+.entgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0;}
+.entcard{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:var(--radius);padding:1rem 1.1rem;}
+.entcard h4{font-size:.82rem;font-weight:800;color:var(--purple);margin-bottom:.5rem;}
+.entcard ul{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.entcard ul li{font-size:.78rem;color:var(--slate);display:flex;align-items:center;gap:5px;}
+.entcard ul li::before{content:'—';color:var(--muted);}
+
+/* SCREEN SECTION */
+.screen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0;}
+.screen-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:var(--radius);overflow:hidden;}
+.screen-header{padding:.8rem 1rem;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px;}
+.screen-header.purple{background:#eeeaff;color:var(--purple);}
+.screen-header.pink{background:#fff0f3;color:var(--pink);}
+.screen-header.dark{background:var(--charcoal);color:#fff;}
+.screen-body{padding:.8rem 1rem;}
+.screen-body ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.screen-body ul li{font-size:.83rem;color:var(--slate);display:flex;align-items:flex-start;gap:7px;line-height:1.5;}
+.screen-body ul li::before{content:'›';color:var(--purple);font-weight:800;flex-shrink:0;}
+
+/* NFR */
+.nfr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0;}
+.nfr-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:var(--radius);padding:1.1rem;text-align:center;}
+.nfr-icon{font-size:1.8rem;margin-bottom:.5rem;}
+.nfr-ttl{font-size:.88rem;font-weight:800;margin-bottom:.3rem;}
+.nfr-desc{font-size:.78rem;color:var(--muted);line-height:1.5;}
+
+/* TECH BADGE */
+.tech-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0;}
+.tpill{background:#eeeaff;color:var(--purple-dark);font-size:.82rem;font-weight:700;padding:.3rem .85rem;border-radius:50px;}
+.tpill.green{background:var(--mint);color:var(--mint-dark);}
+.tpill.pink{background:#fff0f3;color:#c0304f;}
+.tpill.dark{background:var(--charcoal);color:#fff;}
+
+/* DIVIDER */
+.pgbreak{border:none;border-top:2px dashed rgba(0,0,0,.07);margin:3rem 0;}
+
+/* PRINT */
+@media print{.cover{page-break-after:always;}.rpt-sec{page-break-inside:avoid;}}
+@media(max-width:700px){
+  .cover{padding:2rem 1.5rem;}
+  .doc-wrap{padding:2rem 1rem 4rem;}
+  .card2,.entgrid,.screen-grid,.nfr-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER PAGE ══════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-logo">Little<span>Steps</span></div>
+    <div class="cover-doc-tag"><i class="fa-solid fa-file-lines"></i> &nbsp;Detailed Project Report</div>
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-eyebrow"><i class="fa-solid fa-seedling"></i> Phase 1 · Web Platform · 2025</div>
+    <h1 class="cover-title">Little Steps —<br><em>Trusted 24×7</em><br>Childcare Platform</h1>
+    <p class="cover-desc">
+      A comprehensive responsive web application built to connect working parents near Nizampet, Hyderabad 
+      with verified daycare centers and caregivers — offering transparent, flexible childcare 
+      available round-the-clock through a centralized digital platform.
+    </p>
+    <div class="cover-meta-row">
+      <div class="cm-item"><label>Developer</label><span>Sahithya D</span></div>
+      <div class="cm-item"><label>Location</label><span>Nizampet, near BVRIT Women's College</span></div>
+      <div class="cm-item"><label>Platform</label><span>Responsive Web (HTML/CSS/JS)</span></div>
+      <div class="cm-item"><label>Version</label><span>1.0 · 2025</span></div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <p>Little Steps Project Report · Confidential · Unified Mentor</p>
+    <div class="cover-author">
+      <div class="author-av">SD</div>
+      <div>
+        <div class="author-name">Sahithya D</div>
+        <div class="author-sub">dslsahithyaa@gmail.com &nbsp;|&nbsp; +91 9908973951</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DOCUMENT BODY ══════════ -->
+<div class="doc-wrap">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-wrap">
+    <div class="toc-head"><i class="fa-solid fa-list-ul"></i> Table of Contents</div>
+    <ul class="toc-rows">
+      <li class="toc-row"><span class="tnum">1</span><a href="#s1">Project Overview</a><span class="tdots"></span><span class="tpg">§1</span></li>
+      <li class="toc-row"><span class="tnum">2</span><a href="#s2">Problem Statement</a><span class="tdots"></span><span class="tpg">§2</span></li>
+      <li class="toc-row"><span class="tnum">3</span><a href="#s3">Project Objectives</a><span class="tdots"></span><span class="tpg">§3</span></li>
+      <li class="toc-row"><span class="tnum">4</span><a href="#s4">Technology Stack Used</a><span class="tdots"></span><span class="tpg">§4</span></li>
+      <li class="toc-row"><span class="tnum">5</span><a href="#s5">Website Structure & Pages</a><span class="tdots"></span><span class="tpg">§5</span></li>
+      <li class="toc-row"><span class="tnum">6</span><a href="#s6">Key Features Implemented</a><span class="tdots"></span><span class="tpg">§6</span></li>
+      <li class="toc-row"><span class="tnum">7</span><a href="#s7">Login & Authentication Module</a><span class="tdots"></span><span class="tpg">§7</span></li>
+      <li class="toc-row"><span class="tnum">8</span><a href="#s8">UI/UX Design Decisions</a><span class="tdots"></span><span class="tpg">§8</span></li>
+      <li class="toc-row"><span class="tnum">9</span><a href="#s9">Code Architecture</a><span class="tdots"></span><span class="tpg">§9</span></li>
+      <li class="toc-row"><span class="tnum">10</span><a href="#s10">Data Entities & Sample Data</a><span class="tdots"></span><span class="tpg">§10</span></li>
+      <li class="toc-row"><span class="tnum">11</span><a href="#s11">Non-Functional Requirements</a><span class="tdots"></span><span class="tpg">§11</span></li>
+      <li class="toc-row"><span class="tnum">12</span><a href="#s12">Testing & Validation</a><span class="tdots"></span><span class="tpg">§12</span></li>
+      <li class="toc-row"><span class="tnum">13</span><a href="#s13">Deployment Guide</a><span class="tdots"></span><span class="tpg">§13</span></li>
+      <li class="toc-row"><span class="tnum">14</span><a href="#s14">Future Enhancements</a><span class="tdots"></span><span class="tpg">§14</span></li>
+      <li class="toc-row"><span class="tnum">15</span><a href="#s15">Developer Profile</a><span class="tdots"></span><span class="tpg">§15</span></li>
+    </ul>
+  </div>
+
+  <!-- §1 OVERVIEW -->
+  <div class="rpt-sec" id="s1">
+    <div class="sec-hdr"><div class="sec-num">1</div><h2 class="sec-ttl">Project Overview</h2></div>
+    <div class="sec-body">
+      <p><strong>Little Steps</strong> is a fully responsive, single-page web application (SPA-style) designed to digitize and streamline the discovery, comparison, and booking of verified childcare services for working parents. The platform specifically targets the Nizampet area near BVRIT Women's College, Hyderabad — a region with high concentrations of working professionals and nuclear families requiring flexible childcare.</p>
+      <p>The project is built as a front-end web application using pure HTML5, CSS3, and Vanilla JavaScript — making it lightweight, fast-loading, and deployable on any static hosting platform without any backend dependency in Phase 1.</p>
+      <div class="hl"><p>✦ Core Purpose: Bridge the gap between working parents seeking reliable 24×7 childcare and verified daycare centers/crèches operating in and around Nizampet, Hyderabad.</p></div>
+
+      <div class="card2">
+        <div class="mc">
+          <h4><i class="fa-solid fa-bullseye" style="color:var(--purple)"></i> Project Type</h4>
+          <ul>
+            <li>Responsive Web Application</li>
+            <li>Single HTML file (index.html)</li>
+            <li>No external backend required</li>
+            <li>Deployable on GitHub Pages / Netlify / Vercel</li>
+          </ul>
+        </div>
+        <div class="mc">
+          <h4><i class="fa-solid fa-users" style="color:var(--pink)"></i> Target Users</h4>
+          <ul>
+            <li>Working parents near Nizampet / BVRIT area</li>
+            <li>Night-shift / shift-based workers</li>
+            <li>Single-parent households</li>
+            <li>Childcare center operators seeking digital presence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §2 PROBLEM -->
+  <div class="rpt-sec" id="s2">
+    <div class="sec-hdr"><div class="sec-num">2</div><h2 class="sec-ttl">Problem Statement</h2></div>
+    <div class="sec-body">
+      <p>Parents in urban areas like Nizampet face significant challenges when searching for trustworthy, available childcare — particularly outside standard 9-to-5 hours. The existing system is entirely offline and fragmented:</p>
+      <ul class="bl">
+        <li>Childcare services are discovered only through phone calls and word-of-mouth</li>
+        <li>No platform to compare centers by safety standards, pricing, or age group</li>
+        <li>Zero real-time availability — parents have no idea if a slot is open</li>
+        <li>Daycare centers close at fixed hours — night-shift workers have no options</li>
+        <li>Caregiver backgrounds are unverified; parents have no transparency</li>
+        <li>Pricing is inconsistent and shared only verbally, with no written documentation</li>
+      </ul>
+      <div class="wl"><p>⚠ These gaps increase parental stress, reduce workforce participation (especially among women), and leave childcare infrastructure severely underutilized.</p></div>
+    </div>
+  </div>
+
+  <!-- §3 OBJECTIVES -->
+  <div class="rpt-sec" id="s3">
+    <div class="sec-hdr"><div class="sec-num">3</div><h2 class="sec-ttl">Project Objectives</h2></div>
+    <div class="sec-body">
+      <div class="sub-ttl">Primary Objectives</div>
+      <ul class="bl">
+        <li>Provide a trusted digital platform for 24×7 childcare discovery and booking</li>
+        <li>Enable parents to search and filter verified daycare centers with complete transparency</li>
+        <li>Build a secure, role-based login system for Parents, Providers, and Admins</li>
+        <li>Display flexible hourly, daily, and monthly pricing for all listed centers</li>
+      </ul>
+      <div class="sub-ttl">Secondary Objectives</div>
+      <ul class="bl">
+        <li>Provide direct WhatsApp, phone, and email support channels to the platform owner</li>
+        <li>Collect user contact requests through an integrated contact form</li>
+        <li>Display platform statistics (registered users, verified centers, satisfaction scores)</li>
+        <li>Build a mobile-responsive layout that works seamlessly on phones and tablets</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §4 TECH STACK -->
+  <div class="rpt-sec" id="s4">
+    <div class="sec-hdr"><div class="sec-num">4</div><h2 class="sec-ttl">Technology Stack Used</h2></div>
+    <div class="sec-body">
+      <p>The project is intentionally built with zero dependencies — no frameworks, no npm packages, no build tools. This makes it instantly deployable and universally compatible.</p>
+
+      <table class="rtbl">
+        <thead><tr><th>Layer</th><th>Technology</th><th>Purpose in Project</th></tr></thead>
+        <tbody>
+          <tr><td>Markup</td><td>HTML5</td><td>Semantic page structure, accessibility, modal dialogs, forms</td></tr>
+          <tr><td>Styling</td><td>CSS3 (Vanilla)</td><td>Animations, responsive grid, glassmorphism, CSS variables</td></tr>
+          <tr><td>Logic</td><td>Vanilla JavaScript (ES6+)</td><td>Modal control, form validation, toast notifications, scroll reveal</td></tr>
+          <tr><td>Typography</td><td>Google Fonts (Nunito + Playfair Display)</td><td>Brand identity — warm, readable sans-serif + editorial serif</td></tr>
+          <tr><td>Icons</td><td>Font Awesome 6.5.1 (CDN)</td><td>UI icons throughout nav, features, contact, forms</td></tr>
+          <tr><td>Images</td><td>Unsplash (CDN URLs)</td><td>Hero and childcare center card imagery</td></tr>
+          <tr><td>Deployment</td><td>GitHub Pages / Netlify / Vercel</td><td>Free static hosting, instant SSL, custom domain support</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-ttl">Key CSS Features Used</div>
+      <div class="tech-row">
+        <span class="tpill">CSS Custom Properties (Variables)</span>
+        <span class="tpill">CSS Grid & Flexbox</span>
+        <span class="tpill">backdrop-filter (blur)</span>
+        <span class="tpill">@keyframes Animations</span>
+        <span class="tpill">clamp() Fluid Typography</span>
+        <span class="tpill">radial-gradient backgrounds</span>
+        <span class="tpill">CSS Transitions</span>
+        <span class="tpill">Media Queries</span>
+        <span class="tpill green">scroll-behavior: smooth</span>
+        <span class="tpill pink">position: fixed (nav + floats)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- §5 STRUCTURE -->
+  <div class="rpt-sec" id="s5">
+    <div class="sec-hdr"><div class="sec-num">5</div><h2 class="sec-ttl">Website Structure & Sections</h2></div>
+    <div class="sec-body">
+      <p>The entire platform is contained within a single <code style="background:#eeeaff;padding:2px 6px;border-radius:5px;color:var(--purple);font-size:.88rem;">index.html</code> file, structured into clearly separated semantic sections:</p>
+
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-dot pur">1</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Fixed Element</div>
+            <h4>Navigation Bar</h4>
+            <p>Fixed top nav with logo, section links (Features, Find Centers, Dashboard, Contact), Login button, and Get Started CTA. Uses <code style="font-size:.82rem;background:#eef0ff;padding:1px 5px;border-radius:4px;color:var(--purple)">backdrop-filter:blur</code> for a frosted-glass effect.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot pur">2</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Auth Module</div>
+            <h4>Login / Sign Up Modal</h4>
+            <p>Full-screen overlay modal with tabbed Login and Sign Up forms, role selector, social login buttons, and validation. Triggered by nav buttons and "Book Now" actions.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot pur">3</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Hero Section</div>
+            <h4>Landing Hero</h4>
+            <p>Full-viewport hero with headline, description text mentioning Nizampet/BVRIT location, two CTA buttons, and platform statistics (24×7, 150+ Centers, 4.9★). Childcare photo floats on the right with a CSS animation.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot pnk">4</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Features Section</div>
+            <h4>Platform Features Grid</h4>
+            <p>Six feature cards with gradient icons: Verified Caregivers, Night & 24×7 Care, Nearby Search, Flexible Booking, Provider Dashboard, and Ratings & Reviews.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot pnk">5</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Search Section</div>
+            <h4>Search & Childcare Centers</h4>
+            <p>Filter bar with location input, age group, timing, and pricing dropdowns. Below it: three sample center cards (Happy Kids Daycare, Little Angels Crèche, Smart Tots Care) with photos, tags, pricing, and "Book Now" buttons.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot grn">6</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Dashboard Section</div>
+            <h4>Platform Dashboard Stats</h4>
+            <p>Deep-purple gradient banner showing 4 platform KPIs: 1,200+ Registered Parents, 150+ Verified Centers, 98% Booking Success Rate, 4.9★ User Satisfaction.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot grn">7</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Testimonials</div>
+            <h4>Parent Reviews</h4>
+            <p>Three testimonial cards from Priya Sharma, Happy Kids Center, and Ananya Reddy — each with 5-star ratings and avatar initials.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot org">8</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Contact Section</div>
+            <h4>Contact Sahithya D</h4>
+            <p>Two-column layout: left shows clickable contact cards (email, mobile, WhatsApp, location); right shows a contact form (name, email, phone, message). All linked to Sahithya's real details.</p>
+          </div>
+        </div>
+        <div class="tl-item" style="padding-bottom:0">
+          <div class="tl-dot blu">9</div>
+          <div class="tl-cnt">
+            <div class="tl-tag">Footer</div>
+            <h4>4-Column Footer</h4>
+            <p>Brand description, Platform links, Provider links, and Contact Sahithya column with email, mobile, WhatsApp, and location. Credits Sahithya D at the bottom.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §6 FEATURES -->
+  <div class="rpt-sec" id="s6">
+    <div class="sec-hdr"><div class="sec-num">6</div><h2 class="sec-ttl">Key Features Implemented</h2></div>
+    <div class="sec-body">
+      <div class="screen-grid">
+        <div class="screen-card">
+          <div class="screen-header purple"><i class="fa-solid fa-user"></i> Parent Features</div>
+          <div class="screen-body"><ul>
+            <li>Search childcare by location, age group & timing</li>
+            <li>View center profiles with photos & pricing</li>
+            <li>Book childcare slots (prompts login)</li>
+            <li>Register with email, phone & role</li>
+            <li>Contact platform via WhatsApp / email</li>
+            <li>Read verified parent testimonials</li>
+          </ul></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-header pink"><i class="fa-solid fa-house"></i> Provider Features</div>
+          <div class="screen-body"><ul>
+            <li>Register as Childcare Provider role</li>
+            <li>Center cards with pricing tags displayed</li>
+            <li>24×7 / Night / Verified availability tags</li>
+            <li>Hourly, daily, monthly pricing shown</li>
+            <li>Booking requests received via "Book Now"</li>
+            <li>Dashboard statistics visible</li>
+          </ul></div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-header dark"><i class="fa-solid fa-gear"></i> Platform Features</div>
+          <div class="screen-body"><ul>
+            <li>Fixed navigation with smooth scrolling</li>
+            <li>Scroll-triggered reveal animations</li>
+            <li>Floating WhatsApp support button</li>
+            <li>Toast notification system</li>
+            <li>Responsive layout (mobile + desktop)</li>
+            <li>Admin login role in modal</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §7 AUTH MODULE -->
+  <div class="rpt-sec" id="s7">
+    <div class="sec-hdr"><div class="sec-num">7</div><h2 class="sec-ttl">Login & Authentication Module</h2></div>
+    <div class="sec-body">
+      <p>The authentication module is implemented as a client-side modal overlay. It is fully functional for UI/UX demonstration and can be connected to a real backend (Node.js/Firebase) in Phase 2.</p>
+
+      <div class="sub-ttl">Login Form Fields</div>
+      <table class="rtbl">
+        <thead><tr><th>Field</th><th>Type</th><th>Validation</th></tr></thead>
+        <tbody>
+          <tr><td>Email Address</td><td>email input</td><td>Required, must be non-empty</td></tr>
+          <tr><td>Password</td><td>password input</td><td>Required, must be non-empty</td></tr>
+          <tr><td>Login As</td><td>select dropdown</td><td>Parent / Provider / Admin</td></tr>
+          <tr><td>Forgot Password</td><td>link</td><td>Placeholder for reset flow</td></tr>
+          <tr><td>Google Login</td><td>social button</td><td>"Coming soon" toast notification</td></tr>
+          <tr><td>Facebook Login</td><td>social button</td><td>"Coming soon" toast notification</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-ttl">Sign Up Form Fields</div>
+      <table class="rtbl">
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>First Name</td><td>text input</td><td>Required</td></tr>
+          <tr><td>Last Name</td><td>text input</td><td>Required</td></tr>
+          <tr><td>Email Address</td><td>email input</td><td>Required</td></tr>
+          <tr><td>Phone Number</td><td>tel input</td><td>Indian format (+91)</td></tr>
+          <tr><td>Registering As</td><td>select</td><td>Parent / Childcare Provider</td></tr>
+          <tr><td>Password</td><td>password input</td><td>Minimum 8 characters placeholder</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-ttl">JavaScript Functions</div>
+      <div class="code-block">
+<span class="code-label">JavaScript</span>
+<span class="c-fn">openModal</span>(<span class="c-str">tab</span>)  <span class="c-com">// Opens the auth modal, switches to login or signup tab</span>
+<span class="c-fn">closeModal</span>()      <span class="c-com">// Closes modal; also fires on overlay click</span>
+<span class="c-fn">switchTab</span>(<span class="c-str">t</span>)     <span class="c-com">// Toggles between login and signup forms</span>
+<span class="c-fn">doLogin</span>()          <span class="c-com">// Validates email+password, shows welcome toast</span>
+<span class="c-fn">doSignup</span>()         <span class="c-com">// Closes modal, shows account created toast</span>
+<span class="c-fn">showToast</span>(<span class="c-str">msg</span>)   <span class="c-com">// Displays bottom-right notification for 3.2 seconds</span>
+      </div>
+
+      <div class="gl"><p>✦ The modal closes when the user clicks outside the modal box (overlay click handler) or presses the ✕ close button. Animation uses cubic-bezier spring easing for a polished feel.</p></div>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §8 UI/UX -->
+  <div class="rpt-sec" id="s8">
+    <div class="sec-hdr"><div class="sec-num">8</div><h2 class="sec-ttl">UI/UX Design Decisions</h2></div>
+    <div class="sec-body">
+      <table class="rtbl">
+        <thead><tr><th>Design Element</th><th>Choice</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Primary Font</td><td>Nunito (Google Fonts)</td><td>Warm, rounded, highly legible — perfect for parent-focused platform</td></tr>
+          <tr><td>Display Font</td><td>Playfair Display (italic)</td><td>Editorial feel for headings; adds trustworthy brand personality</td></tr>
+          <tr><td>Primary Color</td><td>#6c63ff (Purple)</td><td>Calm, trustworthy, modern — common in care and wellness platforms</td></tr>
+          <tr><td>Accent Color</td><td>#ff7ca8 (Pink)</td><td>Warm, childcare-associated; used for tags and accents</td></tr>
+          <tr><td>Background</td><td>#f7f9ff (soft blue-cream)</td><td>Easy on the eyes; avoids harsh white</td></tr>
+          <tr><td>Nav Style</td><td>Frosted glass (backdrop-filter)</td><td>Modern, non-obstructive, lets hero content show through</td></tr>
+          <tr><td>Card Hover</td><td>translateY(-8px) + shadow</td><td>Clear interactive affordance without being distracting</td></tr>
+          <tr><td>WhatsApp Float</td><td>Bottom-left, pulsing</td><td>Immediately visible; pulsing animation signals "active support"</td></tr>
+          <tr><td>Toast Notifications</td><td>Bottom-right slide-up</td><td>Non-blocking feedback; fades out in 3.2 seconds automatically</td></tr>
+          <tr><td>Scroll Animations</td><td>.reveal class + IntersectionObserver</td><td>Content reveals as user scrolls — keeps experience engaging</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- §9 CODE ARCHITECTURE -->
+  <div class="rpt-sec" id="s9">
+    <div class="sec-hdr"><div class="sec-num">9</div><h2 class="sec-ttl">Code Architecture</h2></div>
+    <div class="sec-body">
+      <p>The project follows a clean, single-file architecture with clearly separated concerns within the HTML file:</p>
+
+      <div class="code-block">
+<span class="code-label">File Structure</span>
+index.html
+├── &lt;<span class="c-tag">head</span>&gt;
+│   ├── Google Fonts CDN link
+│   ├── Font Awesome 6.5.1 CDN link
+│   └── &lt;<span class="c-tag">style</span>&gt; — All CSS (CSS variables, components, responsive)
+│
+├── &lt;<span class="c-tag">body</span>&gt;
+│   ├── .wa        — WhatsApp float button
+│   ├── .toast     — Toast notification element
+│   ├── #authModal — Login/Signup modal overlay
+│   ├── &lt;<span class="c-tag">nav</span>&gt;   — Fixed navigation
+│   ├── .hero      — Hero section
+│   ├── #features  — Features grid section
+│   ├── #search    — Search + Center cards section
+│   ├── #dashboard — Stats dashboard section
+│   ├── .testi     — Testimonials section
+│   ├── #contact   — Contact section
+│   └── &lt;<span class="c-tag">footer</span>&gt; — 4-column footer
+│
+└── &lt;<span class="c-tag">script</span>&gt; — All JavaScript functions
+      </div>
+
+      <div class="sub-ttl">CSS Architecture Pattern</div>
+      <p>The CSS uses a root-variable-first approach with all design tokens defined upfront:</p>
+      <div class="code-block">
+<span class="code-label">CSS Variables</span>
+<span class="c-kw">:root</span> {
+  <span class="c-attr">--purple</span>: <span class="c-val">#6c63ff</span>;   <span class="c-attr">--purple-light</span>: <span class="c-val">#8f94fb</span>;
+  <span class="c-attr">--pink</span>: <span class="c-val">#ff7ca8</span>;     <span class="c-attr">--peach</span>: <span class="c-val">#ff9f68</span>;
+  <span class="c-attr">--cream</span>: <span class="c-val">#f7f9ff</span>;    <span class="c-attr">--charcoal</span>: <span class="c-val">#1c1c2e</span>;
+  <span class="c-attr">--shadow</span>: <span class="c-val">0 12px 40px rgba(108,99,255,.13)</span>;
+  <span class="c-attr">--radius</span>: <span class="c-val">22px</span>;
+}
+      </div>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §10 DATA -->
+  <div class="rpt-sec" id="s10">
+    <div class="sec-hdr"><div class="sec-num">10</div><h2 class="sec-ttl">Data Entities & Sample Data</h2></div>
+    <div class="sec-body">
+      <p>In Phase 1, data is hardcoded as HTML. In Phase 2, these will be replaced with dynamic API calls to a Node.js + MongoDB/PostgreSQL backend.</p>
+
+      <div class="entgrid">
+        <div class="entcard"><h4>Childcare Centers</h4><ul>
+          <li>Center Name</li><li>Location (Nizampet area)</li><li>Operating Hours tag</li>
+          <li>Photo (Unsplash URL)</li><li>Pricing (₹/hr, ₹/day, ₹/mo)</li><li>Verification status</li>
+        </ul></div>
+        <div class="entcard"><h4>User Account</h4><ul>
+          <li>First & Last Name</li><li>Email Address</li><li>Phone Number</li>
+          <li>Role (Parent / Provider / Admin)</li><li>Password (hashed in Phase 2)</li>
+        </ul></div>
+        <div class="entcard"><h4>Testimonials</h4><ul>
+          <li>Reviewer Name</li><li>Star Rating (5/5)</li><li>Review text</li>
+          <li>Avatar initials</li><li>Reviewer type (Parent / Provider)</li>
+        </ul></div>
+        <div class="entcard"><h4>Contact Message</h4><ul>
+          <li>Sender Name</li><li>Sender Email</li><li>Sender Phone</li>
+          <li>Message Body</li><li>Timestamp (Phase 2)</li>
+        </ul></div>
+        <div class="entcard"><h4>Platform Stats</h4><ul>
+          <li>Registered Parents: 1,200+</li><li>Verified Centers: 150+</li>
+          <li>Booking Success: 98%</li><li>User Satisfaction: 4.9★</li>
+        </ul></div>
+        <div class="entcard"><h4>Owner Profile</h4><ul>
+          <li>Name: Sahithya D</li><li>Email: dslsahithyaa@gmail.com</li>
+          <li>Mobile: +91 9908973951</li><li>WhatsApp: +91 9908973951</li>
+          <li>Location: Nizampet, BVRIT area</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §11 NFR -->
+  <div class="rpt-sec" id="s11">
+    <div class="sec-hdr"><div class="sec-num">11</div><h2 class="sec-ttl">Non-Functional Requirements</h2></div>
+    <div class="sec-body">
+      <div class="nfr-grid">
+        <div class="nfr-card"><div class="nfr-icon">⚡</div><div class="nfr-ttl">Performance</div><div class="nfr-desc">Single HTML file with CDN assets. No build step. Page loads in &lt;2 seconds on standard broadband.</div></div>
+        <div class="nfr-card"><div class="nfr-icon">📱</div><div class="nfr-ttl">Responsiveness</div><div class="nfr-desc">CSS Grid + media queries ensure full usability on mobile (360px+), tablet, and desktop.</div></div>
+        <div class="nfr-card"><div class="nfr-icon">♿</div><div class="nfr-ttl">Accessibility</div><div class="nfr-desc">Semantic HTML5 tags, alt text on images, ARIA roles, keyboard-navigable modal with close button.</div></div>
+        <div class="nfr-card"><div class="nfr-icon">🔐</div><div class="nfr-ttl">Security (Phase 2)</div><div class="nfr-desc">Frontend-only in Phase 1. Phase 2 adds JWT auth, bcrypt hashing, HTTPS, and input sanitization.</div></div>
+        <div class="nfr-card"><div class="nfr-icon">🌐</div><div class="nfr-ttl">Portability</div><div class="nfr-desc">Zero server dependency. Runs on any browser, deployable to GitHub Pages / Netlify / Vercel for free.</div></div>
+        <div class="nfr-card"><div class="nfr-icon">🔧</div><div class="nfr-ttl">Maintainability</div><div class="nfr-desc">CSS variables and clean section comments make it easy to update colors, content, or add new sections.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §12 TESTING -->
+  <div class="rpt-sec" id="s12">
+    <div class="sec-hdr"><div class="sec-num">12</div><h2 class="sec-ttl">Testing & Validation</h2></div>
+    <div class="sec-body">
+      <table class="rtbl">
+        <thead><tr><th>Test Case</th><th>Action</th><th>Expected Result</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Login with empty fields</td><td>Click Login without filling email/password</td><td>Toast: "Please fill in all fields"</td><td>✅ Pass</td></tr>
+          <tr><td>Login with valid credentials</td><td>Fill email + password, select role</td><td>Modal closes, toast: "Welcome back as [Role]"</td><td>✅ Pass</td></tr>
+          <tr><td>Sign Up flow</td><td>Click Sign Up, fill all fields</td><td>Modal closes, toast: "Account created!"</td><td>✅ Pass</td></tr>
+          <tr><td>Tab switching</td><td>Click Login / Sign Up tabs</td><td>Forms switch instantly, active tab highlighted</td><td>✅ Pass</td></tr>
+          <tr><td>Book Now button</td><td>Click "Book Now" on any center card</td><td>Login modal opens with toast prompt</td><td>✅ Pass</td></tr>
+          <tr><td>Search button</td><td>Click Search Centers</td><td>Toast shows search location</td><td>✅ Pass</td></tr>
+          <tr><td>Contact form submit</td><td>Fill name, email, message and submit</td><td>Form resets, toast: "Message sent!"</td><td>✅ Pass</td></tr>
+          <tr><td>WhatsApp button</td><td>Click floating WhatsApp button</td><td>Opens wa.me link with pre-filled message</td><td>✅ Pass</td></tr>
+          <tr><td>Scroll reveal</td><td>Scroll down the page</td><td>Sections fade up into view as they enter viewport</td><td>✅ Pass</td></tr>
+          <tr><td>Mobile layout</td><td>Resize to 375px</td><td>Cards stack, nav links hidden, hero stacks vertically</td><td>✅ Pass</td></tr>
+          <tr><td>Modal overlay click</td><td>Click outside modal box</td><td>Modal closes</td><td>✅ Pass</td></tr>
+          <tr><td>Smooth scrolling nav</td><td>Click nav links</td><td>Page scrolls smoothly to target section</td><td>✅ Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- §13 DEPLOYMENT -->
+  <div class="rpt-sec" id="s13">
+    <div class="sec-hdr"><div class="sec-num">13</div><h2 class="sec-ttl">Deployment Guide</h2></div>
+    <div class="sec-body">
+      <p>Since the project is a single <code style="background:#eeeaff;padding:2px 6px;border-radius:5px;color:var(--purple);font-size:.88rem;">index.html</code> file, it can be deployed on any of the following platforms for free in under 5 minutes.</p>
+
+      <div class="sub-ttl">Option 1 — GitHub Pages (Recommended)</div>
+      <div class="code-block">
+<span class="code-label">Steps</span>
+1. Create a new GitHub repository (e.g., <span class="c-str">little-steps</span>)
+2. Upload your <span class="c-val">index.html</span> file to the repository
+3. Go to Settings → Pages → Branch: <span class="c-str">main</span> → Save
+4. Your site will be live at: <span class="c-attr">https://yourusername.github.io/little-steps</span>
+      </div>
+
+      <div class="sub-ttl">Option 2 — Netlify (Drag & Drop)</div>
+      <div class="code-block">
+<span class="code-label">Steps</span>
+1. Go to <span class="c-attr">https://netlify.com</span> and sign up free
+2. Drag &amp; drop your <span class="c-val">index.html</span> file onto the Netlify dashboard
+3. Site is instantly live at a random URL (e.g., <span class="c-str">little-steps-xyz.netlify.app</span>)
+4. Optional: Add a custom domain from your domain registrar
+      </div>
+
+      <div class="sub-ttl">Option 3 — Vercel</div>
+      <div class="code-block">
+<span class="code-label">Steps</span>
+1. Push code to GitHub
+2. Go to <span class="c-attr">https://vercel.com</span> → Import GitHub repo
+3. Vercel auto-detects static site and deploys instantly
+4. Live URL: <span class="c-str">https://little-steps.vercel.app</span>
+      </div>
+
+      <div class="gl"><p>✦ All three options provide free SSL (HTTPS), global CDN distribution, and custom domain support at no cost for static websites.</p></div>
+    </div>
+  </div>
+
+  <hr class="pgbreak"/>
+
+  <!-- §14 FUTURE -->
+  <div class="rpt-sec" id="s14">
+    <div class="sec-hdr"><div class="sec-num">14</div><h2 class="sec-ttl">Future Enhancements (Phase 2+)</h2></div>
+    <div class="sec-body">
+      <table class="rtbl">
+        <thead><tr><th>Enhancement</th><th>Phase</th><th>Technology</th></tr></thead>
+        <tbody>
+          <tr><td>Backend API & real user authentication</td><td>Phase 2</td><td>Node.js + Express + JWT + bcrypt</td></tr>
+          <tr><td>Real database for centers & bookings</td><td>Phase 2</td><td>MongoDB or PostgreSQL</td></tr>
+          <tr><td>Google Maps integration for nearby search</td><td>Phase 2</td><td>Google Maps / Places API</td></tr>
+          <tr><td>Online payment for bookings</td><td>Phase 2</td><td>Razorpay / Stripe</td></tr>
+          <tr><td>Email & SMS notifications</td><td>Phase 2</td><td>Nodemailer / Twilio</td></tr>
+          <tr><td>Native mobile apps (iOS + Android)</td><td>Phase 3</td><td>React Native / Flutter</td></tr>
+          <tr><td>Live CCTV access for parents</td><td>Phase 3</td><td>WebRTC / RTSP streaming</td></tr>
+          <tr><td>AI caregiver recommendations</td><td>Phase 3</td><td>Python ML / OpenAI API</td></tr>
+          <tr><td>Emergency medical integration</td><td>Phase 3</td><td>Third-party health APIs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- §15 DEVELOPER -->
+  <div class="rpt-sec" id="s15">
+    <div class="sec-hdr"><div class="sec-num">15</div><h2 class="sec-ttl">Developer Profile</h2></div>
+    <div class="sec-body">
+      <div class="card2">
+        <div class="mc">
+          <h4><i class="fa-solid fa-user-graduate" style="color:var(--purple)"></i> About the Developer</h4>
+          <p style="margin-bottom:.8rem;">This project was fully designed and developed by <strong>Sahithya D</strong>, a passionate web developer from Nizampet, Hyderabad, as part of the Unified Mentor internship program.</p>
+          <ul>
+            <li><strong>Name:</strong> Sahithya D</li>
+            <li style="margin-top:4px;"><strong>Location:</strong> Nizampet, near BVRIT Women's College, Hyderabad</li>
+          </ul>
+        </div>
+        <div class="mc">
+          <h4><i class="fa-solid fa-address-card" style="color:var(--pink)"></i> Contact Details</h4>
+          <ul>
+            <li>📧 <strong>Email:</strong> dslsahithyaa@gmail.com</li>
+            <li style="margin-top:5px;">📞 <strong>Mobile:</strong> +91 9908973951</li>
+            <li style="margin-top:5px;">💬 <strong>WhatsApp:</strong> +91 9908973951</li>
+            <li style="margin-top:5px;">📍 <strong>Location:</strong> Nizampet, Hyderabad, Telangana</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hl" style="margin-top:1.5rem;"><p>✦ This Detailed Project Report was created to document the Little Steps platform — its purpose, implementation, and roadmap — as a submission deliverable for the Unified Mentor project.</p></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
